@@ -235,10 +235,10 @@ appliedAt
 
 ## Phase 7 – Applicant Dashboard
 
-* [ ] Browse Jobs
-* [ ] Apply from Frontend
-* [ ] My Applications
-* [ ] Profile Page
+* [x] Browse Jobs
+* [x] Apply from Frontend
+* [x] My Applications
+* [x] Profile Page
 
 ---
 
