@@ -18,6 +18,8 @@ router.get("/my", protect, getMyApplications);
 
 // Get applications for a job (recruiter)
 router.get("/:jobId", protect, getApplicationsForJob);
+// Recruiter view
+router.get("/:jobId", protect, getApplicationsForJob);
 
 // Update status
 router.put("/:id", protect, updateApplicationStatus);

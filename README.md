@@ -244,11 +244,11 @@ appliedAt
 
 ## Phase 8 – Recruiter Dashboard
 
-* [ ] Recruiter Dashboard UI
-* [ ] Post Job
-* [ ] Manage Jobs
-* [ ] View Applications
-* [ ] Update Status
+* [x] Recruiter Dashboard UI
+* [x] Post Job
+* [x] Manage Jobs
+* [x] View Applications
+* [x] Update Status
 
 ---
 

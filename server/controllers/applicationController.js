@@ -5,6 +5,14 @@ const applyJob = async (req, res) => {
     try {
         const { jobId, resume, message } = req.body;
 
+        // 🚨 BLOCK RECRUITER
+        if (req.user.role === "recruiter") {
+            return res.status(403).json({
+                success: false,
+                message: "Recruiters cannot apply for jobs."
+            });
+        }
+
         const existingApplication = await Application.findOne({
             job: jobId,
             applicant: req.user.id

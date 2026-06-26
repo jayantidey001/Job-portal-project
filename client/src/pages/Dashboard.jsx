@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Dashboard() {
   const { user, logout } = useContext(AuthContext);
@@ -18,32 +17,33 @@ function Dashboard() {
 
       <h2>Welcome, {user?.name}</h2>
 
-      <br />
-
-      <Link to="/jobs">
-          Browse Jobs
-      </Link>
-
-      <br /><br />
-
-      <Link to="/my-applications">
-          My Applications
-      </Link>
-
-      <br /><br />
-
-      <Link to="/profile">
-          My Profile
-      </Link>
-
       <p>Email: {user?.email}</p>
-
       <p>Role: {user?.role}</p>
 
-      {user?.role === "recruiter" ? (
-        <h3>Recruiter Dashboard</h3>
-      ) : (
-        <h3>Applicant Dashboard</h3>
+      <br />
+
+      {/* COMMON FOR ALL */}
+      <Link to="/jobs">Browse Jobs</Link>
+
+      <br /><br />
+
+      {/* 👇 APPLICANT ONLY */}
+      {user?.role === "applicant" && (
+        <>
+          <Link to="/applications">My Applications</Link>
+          <br />
+          <Link to="/profile">My Profile</Link>
+        </>
+      )}
+
+      {/* 👇 RECRUITER ONLY */}
+      {user?.role === "recruiter" && (
+        <>
+          <h3>Recruiter Dashboard</h3>
+          <Link to="/recruiter">
+            <button>Go to Recruiter Panel</button>
+          </Link>
+        </>
       )}
 
       <br /><br />
@@ -51,7 +51,6 @@ function Dashboard() {
       <button onClick={handleLogout}>
         Logout
       </button>
-
     </div>
   );
 }
