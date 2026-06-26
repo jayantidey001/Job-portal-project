@@ -199,9 +199,9 @@ appliedAt
 
 ## Phase 5 : Application Module
 
-- [ ] Apply Job
-- [ ] View Applications
-- [ ] Update Status
+- [x] Apply Job
+- [x] View Applications
+- [x] Update Status
 
 ---
 
