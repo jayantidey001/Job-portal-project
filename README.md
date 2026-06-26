@@ -189,11 +189,11 @@ appliedAt
 
 ## Phase 4 : Job Module
 
-- [ ] Job Model
-- [ ] Create Job
-- [ ] Get Jobs
-- [ ] Update Job
-- [ ] Delete Job
+- [x] Job Model
+- [x] Create Job
+- [x] Get Jobs
+- [x] Update Job
+- [x] Delete Job
 
 ---
 
