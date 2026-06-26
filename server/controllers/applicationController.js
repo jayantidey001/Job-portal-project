@@ -1,14 +1,28 @@
 const Application = require("../models/Application");
 
+// APPLY JOB
 const applyJob = async (req, res) => {
     try {
         const { jobId, resume, message } = req.body;
+
+        const existingApplication = await Application.findOne({
+            job: jobId,
+            applicant: req.user.id
+        });
+
+        if (existingApplication) {
+            return res.status(400).json({
+                success: false,
+                message: "You have already applied for this job."
+            });
+        }
 
         const application = await Application.create({
             job: jobId,
             applicant: req.user.id,
             resume,
-            message
+            message,
+            status: "Pending"
         });
 
         res.status(201).json({
@@ -24,11 +38,12 @@ const applyJob = async (req, res) => {
     }
 };
 
+// GET APPLICATIONS FOR JOB (RECRUITER)
 const getApplicationsForJob = async (req, res) => {
     try {
         const applications = await Application.find({ job: req.params.jobId })
             .populate("applicant", "name email")
-            .populate("job", "title");
+            .populate("job", "title company");
 
         res.status(200).json({
             success: true,
@@ -44,6 +59,7 @@ const getApplicationsForJob = async (req, res) => {
     }
 };
 
+// UPDATE STATUS
 const updateApplicationStatus = async (req, res) => {
     try {
         const { status } = req.body;
@@ -73,8 +89,29 @@ const updateApplicationStatus = async (req, res) => {
     }
 };
 
+// MY APPLICATIONS (FIXED SAFETY)
+const getMyApplications = async (req, res) => {
+    try {
+        const applications = await Application.find({
+            applicant: req.user.id
+        }).populate("job");
+
+        res.status(200).json({
+            success: true,
+            applications: applications || []
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 module.exports = {
     applyJob,
     getApplicationsForJob,
-    updateApplicationStatus
+    updateApplicationStatus,
+    getMyApplications
 };

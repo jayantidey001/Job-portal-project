@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Dashboard() {
   const { user, logout } = useContext(AuthContext);
@@ -17,6 +18,24 @@ function Dashboard() {
 
       <h2>Welcome, {user?.name}</h2>
 
+      <br />
+
+      <Link to="/jobs">
+          Browse Jobs
+      </Link>
+
+      <br /><br />
+
+      <Link to="/my-applications">
+          My Applications
+      </Link>
+
+      <br /><br />
+
+      <Link to="/profile">
+          My Profile
+      </Link>
+
       <p>Email: {user?.email}</p>
 
       <p>Role: {user?.role}</p>
@@ -32,7 +51,7 @@ function Dashboard() {
       <button onClick={handleLogout}>
         Logout
       </button>
-      
+
     </div>
   );
 }
