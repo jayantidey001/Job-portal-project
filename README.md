@@ -169,10 +169,10 @@ appliedAt
 
 ## Phase 2 : Backend Setup
 
-- [ ] Create Express Server
-- [ ] Connect MongoDB
-- [ ] Environment Variables
-- [ ] Test Backend
+- [x] Create Express Server
+- [x] Connect MongoDB
+- [x] Environment Variables
+- [x] Test Backend
 
 ---
 
