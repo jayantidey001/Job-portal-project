@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  background: #333;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.home {
+  text-align: center;
+  padding: 80px;
+}
+
+.home h1 {
+  font-size: 40px;
+}
+
+.home p {
+  font-size: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
