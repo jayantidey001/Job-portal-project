@@ -2,48 +2,64 @@
 
 A full-stack Job Portal web application built using the MERN Stack.
 
-The project allows Applicants to search and apply for jobs while Recruiters can post jobs and manage applications.
+The application provides two user roles:
+
+* **Applicants** can register, log in, browse jobs, apply for jobs, and track their applications.
+* **Recruiters** can register, log in, post jobs, manage job listings, and review applications.
+
+This project is being developed as an internship-ready MERN stack project with REST APIs, JWT authentication, role-based access, and a responsive React frontend.
 
 ---
 
-## Tech Stack
+# Tech Stack
 
-### Frontend
-- React (Vite)
-- React Router DOM
-- Axios
-- Tailwind CSS
+## Frontend
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+* React (Vite)
+* React Router DOM
+* Axios
+* Tailwind CSS
 
-### Authentication
-- JWT
-- bcryptjs
+## Backend
 
-### Development Tools
-- Nodemon
-- Git
-- VS Code
+* Node.js
+* Express.js
+* MongoDB Atlas
+* Mongoose
+
+## Authentication
+
+* JSON Web Token (JWT)
+* bcryptjs
+
+## Development Tools
+
+* Git & GitHub
+* VS Code
+* Postman
+* Nodemon
 
 ---
 
 # Project Structure
 
 ```
-Job-Portal
+Job-Portal/
 │
-├── client/                 # React Frontend
+├── client/
 │   ├── public/
 │   ├── src/
-│   │
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
-├── server/                 # Express Backend
+├── server/
 │   ├── config/
 │   ├── controllers/
 │   ├── middleware/
@@ -55,7 +71,7 @@ Job-Portal
 │
 ├── .gitignore
 ├── README.md
-└── .git
+└── .env.example
 ```
 
 ---
@@ -64,24 +80,23 @@ Job-Portal
 
 ## Applicant
 
-- Register
-- Login
-- View Jobs
-- Apply for Jobs
-- View Applied Jobs
-- Update Profile
-
----
+* Register
+* Login
+* Browse Jobs
+* Apply for Jobs
+* View Applied Jobs
+* Dashboard
 
 ## Recruiter
 
-- Register
-- Login
-- Create Job
-- Edit Job
-- Delete Job
-- View Applicants
-- Update Application Status
+* Register
+* Login
+* Create Job
+* Update Job
+* Delete Job
+* View Applications
+* Update Application Status
+* Dashboard
 
 ---
 
@@ -101,8 +116,6 @@ company
 location
 ```
 
----
-
 ## Jobs
 
 ```
@@ -113,8 +126,6 @@ salary
 location
 postedBy
 ```
-
----
 
 ## Applications
 
@@ -129,114 +140,158 @@ appliedAt
 
 # Features
 
+## Authentication
+
+* User Registration
+* User Login
+* JWT Authentication
+* Password Hashing
+* Protected Routes
+* Logout
+* Role-based Dashboard
+
+## Recruiter
+
+* Create Job
+* View All Jobs
+* Update Job
+* Delete Job
+* View Applications
+* Update Application Status
+
+## Applicant
+
+* Register & Login
+* Dashboard
+* Apply for Jobs
+* Track Applications
+
+---
+
+# Project Progress
+
+## Phase 1 – Project Setup
+
+* [x] Git Repository
+* [x] React (Vite) Setup
+* [x] Express Server Setup
+* [x] Install Dependencies
+* [x] Project Structure
+* [x] Environment Configuration
+
+---
+
+## Phase 2 – Backend Setup
+
+* [x] Express Server
+* [x] MongoDB Connection
+* [x] Environment Variables
+* [x] API Testing
+
+---
+
+## Phase 3 – Authentication Backend
+
+* [x] User Model
+* [x] Register API
+* [x] Login API
+* [x] Password Hashing
+* [x] JWT Authentication
+* [x] Role-based Authentication
+
+---
+
+## Phase 4 – Job Management Backend
+
+* [x] Job Model
+* [x] Create Job
+* [x] Get All Jobs
+* [x] Update Job
+* [x] Delete Job
+
+---
+
+## Phase 5 – Application Management Backend
+
+* [x] Apply for Job
+* [x] View Applications
+* [x] Update Application Status
+
+---
+
+## Phase 6 – Frontend Authentication
+
+* [x] React Router
+* [x] Register Page
+* [x] Login Page
+* [x] Axios API Integration
+* [x] Authentication Context
+* [x] JWT Storage
+* [x] Protected Routes
+* [x] Logout
+* [x] Dashboard
+
+---
+
+## Phase 7 – Applicant Dashboard
+
+* [ ] Browse Jobs
+* [ ] Apply from Frontend
+* [ ] My Applications
+* [ ] Profile Page
+
+---
+
+## Phase 8 – Recruiter Dashboard
+
+* [ ] Recruiter Dashboard UI
+* [ ] Post Job
+* [ ] Manage Jobs
+* [ ] View Applications
+* [ ] Update Status
+
+---
+
+## Phase 9 – UI Enhancement
+
+* [ ] Responsive Design
+* [ ] Loading States
+* [ ] Notifications
+* [ ] Better Dashboard Layout
+
+---
+
+## Phase 10 – Deployment
+
+* [ ] Deploy Backend
+* [ ] Deploy Frontend
+* [ ] Final Testing
+* [ ] Project Documentation
+
+---
+
+# API Modules
+
 ### Authentication
 
-- Register
-- Login
-- JWT Authentication
-- Password Hashing
-- Protected Routes
+* Register User
+* Login User
 
-### Applicant
+### Jobs
 
-- Dashboard
-- Browse Jobs
-- Apply
-- Profile
+* Create Job
+* Get All Jobs
+* Update Job
+* Delete Job
 
-### Recruiter
+### Applications
 
-- Dashboard
-- Post Job
-- Manage Jobs
-- View Applicants
+* Apply for Job
+* View Applications
+* Update Application Status
 
 ---
 
-# Progress Tracker
+# Project Status
 
-## Phase 1 : Project Setup
-
-- [x] Create Git Repository
-- [x] Create React (Vite) App
-- [x] Create Express Server
-- [x] Install Backend Dependencies
-- [x] Install Frontend Dependencies
-- [x] Create Backend Folder Structure
-- [x] Configure package.json
-
----
-
-## Phase 2 : Backend Setup
-
-- [x] Create Express Server
-- [x] Connect MongoDB
-- [x] Environment Variables
-- [x] Test Backend
-
----
-
-## Phase 3 : Authentication
-
-- [x] User Model
-- [x] Register API
-- [x] Login API
-- [x] JWT
-- [x] Password Hashing
-- [x] Role-based Authentication
-
----
-
-## Phase 4 : Job Module
-
-- [x] Job Model
-- [x] Create Job
-- [x] Get Jobs
-- [x] Update Job
-- [x] Delete Job
-
----
-
-## Phase 5 : Application Module
-
-- [x] Apply Job
-- [x] View Applications
-- [x] Update Status
-
----
-
-## Phase 6 : Frontend
-
-- [ ] React Router
-- [ ] Navbar
-- [ ] Home Page
-- [ ] Login
-- [ ] Register
-
----
-
-## Phase 7 : Applicant Dashboard
-
-- [ ] Dashboard
-- [ ] Profile
-- [ ] Jobs Page
-- [ ] My Applications
-
----
-
-## Phase 8 : Recruiter Dashboard
-
-- [ ] Dashboard
-- [ ] Post Job
-- [ ] Manage Jobs
-- [ ] Applicants
-
----
-
-## Phase 9 : Deployment
-
-- [ ] Backend Deployment
-- [ ] Frontend Deployment
-- [ ] Final Testing
-
----
+The project currently includes a fully functional backend API and a frontend authentication system. Development is now focused on implementing the complete recruiter and applicant user interface.
