@@ -178,12 +178,12 @@ appliedAt
 
 ## Phase 3 : Authentication
 
-- [ ] User Model
-- [ ] Register API
-- [ ] Login API
-- [ ] JWT
-- [ ] Password Hashing
-- [ ] Role-based Authentication
+- [x] User Model
+- [x] Register API
+- [x] Login API
+- [x] JWT
+- [x] Password Hashing
+- [x] Role-based Authentication
 
 ---
 
